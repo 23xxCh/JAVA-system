@@ -1,0 +1,24 @@
+# Compiled class files
+*.class
+
+# Maven build output
+web-app/target/
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Out directory (Version 1-3 compiled output)
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

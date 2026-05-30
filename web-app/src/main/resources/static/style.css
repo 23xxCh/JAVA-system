@@ -1,0 +1,85 @@
+/* TaskFlow - 多人协作任务看板样式 */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f0f2f5; color: #333; min-height: 100vh; }
+
+/* 认证面板 */
+.auth-panel { max-width: 400px; margin: 80px auto; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.auth-panel h1 { text-align: center; margin-bottom: 5px; color: #1a1a2e; font-size: 28px; }
+.auth-panel .subtitle { text-align: center; color: #888; margin-bottom: 25px; font-size: 14px; }
+.auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.tab-btn { flex: 1; padding: 10px; border: 1px solid #e0e0e0; background: #fafafa; cursor: pointer; border-radius: 6px; font-size: 14px; transition: all 0.2s; }
+.tab-btn.active { background: #4361ee; color: white; border-color: #4361ee; }
+.auth-form input { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; transition: border 0.2s; }
+.auth-form input:focus { outline: none; border-color: #4361ee; }
+.auth-form button { width: 100%; padding: 12px; background: #4361ee; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 500; transition: background 0.2s; }
+.auth-form button:hover { background: #3a56d4; }
+
+/* 主面板 */
+.main-panel { max-width: 1300px; margin: 0 auto; padding: 20px 24px; }
+
+/* 顶部栏 */
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-left h1 { font-size: 24px; color: #1a1a2e; }
+.version-badge { background: #4361ee; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 500; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+#user-info { background: #4361ee; color: white; padding: 6px 16px; border-radius: 20px; font-size: 13px; }
+.logout-btn { padding: 8px 16px; background: #ef476f; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; transition: background 0.2s; }
+.logout-btn:hover { background: #d63851; }
+
+/* 统计条 */
+.stats-bar { display: flex; gap: 16px; margin-bottom: 16px; padding: 16px 20px; background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.stat-item { flex: 1; text-align: center; }
+.stat-number { display: block; font-size: 28px; font-weight: 700; color: #4361ee; line-height: 1.2; }
+.stat-label { font-size: 12px; color: #888; }
+
+/* 提醒条 */
+.reminder-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 12px 16px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; font-size: 13px; color: #856404; }
+.reminder-icon { font-size: 18px; }
+
+/* 新建任务 */
+.new-task { display: flex; gap: 10px; margin-bottom: 20px; padding: 16px; background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); align-items: center; }
+.new-task input[type="text"] { flex: 1; padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; }
+.new-task input[type="text"]:focus { outline: none; border-color: #4361ee; }
+.new-task input[type="datetime-local"] { padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; }
+.new-task select { padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; }
+.new-task button { padding: 10px 24px; background: #06d6a0; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background 0.2s; }
+.new-task button:hover { background: #05b88a; }
+
+/* 看板 */
+.board { display: flex; gap: 16px; }
+.column { flex: 1; background: #f8f9fa; border-radius: 10px; padding: 16px; min-height: 400px; }
+.column h2 { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; font-size: 16px; color: #555; display: flex; align-items: center; gap: 8px; }
+.col-count { background: #e0e0e0; color: #666; font-size: 12px; padding: 1px 8px; border-radius: 10px; font-weight: 400; }
+.task-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* 任务卡片 */
+.task-card { background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-left: 4px solid #bdc3c7; transition: transform 0.15s, box-shadow 0.15s; }
+.task-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.task-card.priority-HIGH { border-left-color: #ef476f; }
+.task-card.priority-MEDIUM { border-left-color: #ffd166; }
+.task-card.priority-LOW { border-left-color: #06d6a0; }
+
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.card-header h3 { font-size: 14px; font-weight: 600; flex: 1; margin-right: 8px; }
+.card-header .priority { background: #f0f0f0; padding: 2px 8px; border-radius: 4px; font-size: 11px; color: #666; white-space: nowrap; }
+
+.card-desc { font-size: 12px; color: #888; margin-bottom: 8px; line-height: 1.4; }
+
+.task-meta { display: flex; gap: 10px; font-size: 11px; color: #999; margin-bottom: 10px; }
+.deadline { color: #666; }
+.deadline-overdue { color: #ef476f; font-weight: 600; }
+
+.task-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.action-btn { padding: 4px 10px; font-size: 11px; border: 1px solid #e0e0e0; background: white; border-radius: 4px; cursor: pointer; transition: all 0.15s; }
+.action-btn:hover { background: #f5f5f5; border-color: #ccc; }
+.delete-btn { color: #ef476f !important; border-color: #ef476f !important; }
+.delete-btn:hover { background: #fef0f3 !important; }
+
+/* 卡片底部：点赞 + 抢夺 */
+.card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #f0f0f0; }
+.like-btn { background: none; border: none; cursor: pointer; font-size: 13px; color: #999; display: flex; align-items: center; gap: 4px; transition: color 0.2s; padding: 2px 4px; }
+.like-btn:hover { color: #ef476f; }
+.grab-btn { background: #4361ee; color: white; border: none; padding: 4px 12px; border-radius: 4px; font-size: 11px; cursor: pointer; transition: background 0.2s; }
+.grab-btn:hover { background: #3a56d4; }
